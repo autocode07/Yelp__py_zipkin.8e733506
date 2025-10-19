@@ -249,7 +249,7 @@ class _V1JSONEncoder(_BaseJSONEncoder):
         return encoded_span
 
 
-class _V2JSONEncoder(_BaseJSONEncoder):
+class _V2JSONEncoder():
     """JSON encoder for V2 spans."""
 
     def encode_span(self, span):
