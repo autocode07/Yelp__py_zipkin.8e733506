@@ -404,67 +404,6 @@ class zipkin_span(object):
 
         return False, None
 
-    def start(self):
-        """Enter the new span context. All annotations logged inside this
-        context will be attributed to this span. All new spans generated
-        inside this context will have this span as their parent.
-
-        In the unsampled case, this context still generates new span IDs and
-        pushes them onto the threadlocal stack, so downstream services calls
-        made will pass the correct headers. However, the logging handler is
-        never attached in the unsampled case, so the spans are never logged.
-        """
-        self.do_pop_attrs = False
-
-        report_root_timestamp, self.zipkin_attrs = self._get_current_context()
-
-        # If zipkin_attrs are not set up by now, that means this span is not
-        # configured to perform logging itself, and it's not in an existing
-        # Zipkin trace. That means there's nothing else to do and it can exit
-        # early.
-        if not self.zipkin_attrs:
-            return self
-
-        self.get_tracer().push_zipkin_attrs(self.zipkin_attrs)
-        self.do_pop_attrs = True
-
-        self.start_timestamp = time.time()
-
-        if self._is_local_root_span:
-            # Don't set up any logging if we're not sampling
-            if not self.zipkin_attrs.is_sampled and not self.firehose_handler:
-                return self
-            # If transport is already configured don't override it. Doing so would
-            # cause all previously recorded spans to never be emitted as exiting
-            # the inner logging context will reset transport_configured to False.
-            if self.get_tracer().is_transport_configured():
-                log.info(
-                    "Transport was already configured, ignoring override "
-                    "from span {}".format(self.span_name)
-                )
-                return self
-            endpoint = create_endpoint(self.port, self.service_name, self.host)
-            self.logging_context = ZipkinLoggingContext(
-                self.zipkin_attrs,
-                endpoint,
-                self.span_name,
-                self.transport_handler,
-                report_root_timestamp or self.report_root_timestamp_override,
-                self.get_tracer,
-                self.service_name,
-                binary_annotations=self.binary_annotations,
-                add_logging_annotation=self.add_logging_annotation,
-                client_context=self.kind == Kind.CLIENT,
-                max_span_batch_size=self.max_span_batch_size,
-                firehose_handler=self.firehose_handler,
-                encoding=self.encoding,
-                annotations=self.annotations,
-            )
-            self.logging_context.start()
-            self.get_tracer().set_transport_configured(configured=True)
-
-        return self
-
     def __exit__(self, _exc_type, _exc_value, _exc_traceback):
         self.stop(_exc_type, _exc_value, _exc_traceback)
 
