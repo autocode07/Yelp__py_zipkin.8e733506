@@ -27,7 +27,7 @@ _V1Span = namedtuple(
 )
 
 
-class Span(object):
+class Span():
     """Internal V2 Span representation."""
 
     def __init__(

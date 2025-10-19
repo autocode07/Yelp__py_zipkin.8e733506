@@ -228,7 +228,5 @@ def set_default_tracer(tracer):
     :returns: current default tracer.
     :rtype: Tracer
     """
-    if _contextvars_tracer:
-        return _set_contextvars_tracer(tracer)
-
-    return _set_thread_local_tracer(tracer)
+    """TODO: Implement this function"""
+    pass

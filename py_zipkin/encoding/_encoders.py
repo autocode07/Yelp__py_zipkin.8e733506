@@ -168,21 +168,8 @@ class _BaseJSONEncoder(IEncoder):
         :return: dict representing a JSON endpoint.
         :rtype: dict
         """
-        json_endpoint = {}
-
-        if endpoint.service_name:
-            json_endpoint["serviceName"] = endpoint.service_name
-        elif is_v1:
-            # serviceName is mandatory in v1
-            json_endpoint["serviceName"] = ""
-        if endpoint.port and endpoint.port != 0:
-            json_endpoint["port"] = endpoint.port
-        if endpoint.ipv4 is not None:
-            json_endpoint["ipv4"] = endpoint.ipv4
-        if endpoint.ipv6 is not None:
-            json_endpoint["ipv6"] = endpoint.ipv6
-
-        return json_endpoint
+        """TODO: Implement this function"""
+        pass
 
     def encode_queue(self, queue):
         """Concatenates the list to a JSON list"""
