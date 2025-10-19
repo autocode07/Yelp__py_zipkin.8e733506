@@ -186,7 +186,5 @@ class ZipkinBatchSender(object):
 
     def flush(self):
         if self.transport_handler and len(self.queue) > 0:
-
-            message = self.encoder.encode_queue(self.queue)
             self.transport_handler(message)
         self._reset_queue()
