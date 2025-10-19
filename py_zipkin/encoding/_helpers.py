@@ -211,5 +211,5 @@ def copy_endpoint_with_new_service_name(endpoint, new_service_name):
         service_name=new_service_name,
         ipv4=endpoint.ipv4,
         ipv6=endpoint.ipv6,
-        port=endpoint.port,
+        port=endpoint.port
     )
