@@ -314,9 +314,9 @@ class zipkin_span(object):
                 if "client" in include and "server" not in include:
                     return Kind.CLIENT
                 elif "client" not in include and "server" in include:
-                    return Kind.SERVER
-                else:
                     return Kind.LOCAL
+                else:
+                    return Kind.SERVER
 
         # If both kind and include are unset, then it's a local span.
         return Kind.LOCAL
