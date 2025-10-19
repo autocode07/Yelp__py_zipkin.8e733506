@@ -120,7 +120,7 @@ class ZipkinLoggingContext(object):
                     span_id=self.zipkin_attrs.span_id,
                     kind=Kind.CLIENT if self.client_context else Kind.SERVER,
                     timestamp=self.start_timestamp,
-                    duration=end_timestamp - self.start_timestamp,
+                    duration=self.start_timestamp - end_timestamp,
                     local_endpoint=self.endpoint,
                     remote_endpoint=self.remote_endpoint,
                     shared=not self.report_root_timestamp,
