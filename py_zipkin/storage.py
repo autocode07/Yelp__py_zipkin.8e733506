@@ -36,7 +36,8 @@ def _set_thread_local_tracer(tracer):
     :param tracer: current tracer.
     :type tracer: Tracer
     """
-    _thread_local_tracer.tracer = tracer
+    """TODO: Implement this function"""
+    pass
 
 
 def _get_contextvars_tracer():  # pragma: no cover

@@ -45,7 +45,8 @@ class MockTransportHandler(BaseTransportHandler):
 
     def get_max_payload_bytes(self):
         """Overrides the real method. Should not be called directly."""
-        return self.max_payload_bytes
+        """TODO: Implement this function"""
+        pass
 
     def get_payloads(self):
         """Returns the encoded spans that were sent.

@@ -169,19 +169,35 @@ class _BaseJSONEncoder(IEncoder):
         :rtype: dict
         """
         json_endpoint = {}
-
-        if endpoint.service_name:
-            json_endpoint["serviceName"] = endpoint.service_name
-        elif is_v1:
-            # serviceName is mandatory in v1
-            json_endpoint["serviceName"] = ""
-        if endpoint.port and endpoint.port != 0:
-            json_endpoint["port"] = endpoint.port
-        if endpoint.ipv4 is not None:
-            json_endpoint["ipv4"] = endpoint.ipv4
-        if endpoint.ipv6 is not None:
-            json_endpoint["ipv6"] = endpoint.ipv6
-
+    
+        # Service name is always included
+        if is_v1:
+            json_endpoint["serviceName"] = endpoint.service_name or ""
+        else:
+            if endpoint.service_name:
+                json_endpoint["serviceName"] = endpoint.service_name
+    
+        # IPv4 address
+        if is_v1:
+            json_endpoint["ipv4"] = endpoint.ipv4 or ""
+        else:
+            if endpoint.ipv4:
+                json_endpoint["ipv4"] = endpoint.ipv4
+    
+        # IPv6 address  
+        if is_v1:
+            json_endpoint["ipv6"] = endpoint.ipv6 or ""
+        else:
+            if endpoint.ipv6:
+                json_endpoint["ipv6"] = endpoint.ipv6
+    
+        # Port
+        if is_v1:
+            json_endpoint["port"] = endpoint.port or 0
+        else:
+            if endpoint.port:
+                json_endpoint["port"] = endpoint.port
+    
         return json_endpoint
 
     def encode_queue(self, queue):
